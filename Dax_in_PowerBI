@@ -1,0 +1,66 @@
+Tasks to be performed : 
+Q1. Create a calculated column TotalPrice using Quantity and Unit Price. 
+Ans. 
+To find TotalPrice using calculate column
+1. Go to Table View
+2. Create new coloumn
+3. Use calculated formula - TotalPrice = amazon_store_sales_2022[Quantity]*amazon_store_sales_2022[UnitPrice]
+4. Get the new column of Total price 
+File attached. 
+
+2. Create a calculated column DiscountedPrice
+Ans. 
+To find DiscountedPrice using calculate column
+1. Go to Table View
+2. Create new coloumn
+3. Use calculated formula - DiscountedPrice = amazon_store_sales_2022[UnitPrice] - (amazon_store_sales_2022[UnitPrice]*amazon_store_sales_2022[Discount]/100)
+4. Get the new column of DiscountedPrice
+File attached. 
+
+3. Create measure Average order value (AOV)
+Ans. 
+To find Average order value using measure 
+1. Go to Table View
+2. Create measure
+3. Use measure formula - AOV = DIVIDE(sumx(amazon_store_sales_2022,amazon_store_sales_2022[Quantity]*amazon_store_sales_2022[UnitPrice]),DISTINCTCOUNT(amazon_store_sales_2022[OrderID]))
+4. Create card visual
+5. Drag AOV there to get the AOV
+File attached.
+
+4. Using DAX, create a measure that calculates cumulative Year-to-Date (YTD) Sales based on the Order Date
+Ans. 
+To calculate cumulative year to date sales on basis of order date
+1. Go to table view
+2. Create measure
+3. Use YTD formula - YTD_Sales = TOTALYTD(SUM(amazon_store_sales_2022[SalesAmount]),amazon_store_sales_2022[OrderDate])
+4. Create card visual to show the data. 
+File attached. 
+
+5. Using DAX, create a measure to rank each product according to its Total Sales, with the highest-selling product ranked first. 
+Ans. 
+To calculate sales rank
+1. Using measure - Sales_Rank = Rankx(all(amazon_store_sales_2022[ProductID]),CALCULATE(SUM(amazon_store_sales_2022[SalesAmount])),,DESC,Dense)
+2. Create table to show the data. 
+File attached. 
+
+6. Create a calculated column classifying orders as "High value" if sales > 2000, else "Low value".
+Ans. 
+To calculate order value 
+1. Create a column name Order value. 
+2. Create a calculated column by using if formula - Order_Value = IF(amazon_store_sales_2022[SalesAmount]>2000,"High Value","Low Value")
+3. Created a table to show the data. 
+File attached. 
+
+7. Create a measure to calculate total sales from the Online channel only. 
+Ans. 
+To calculate the total sales from online channel only. 
+1. Open table view. 
+2. Create measure and put formula - Online_Sales = CALCULATE(SUM(amazon_store_sales_2022[SalesAmount]),amazon_store_sales_2022[SalesChannel] = "Online")
+3. Data shown on card visuals. 
+File attached. 
+
+8. Create a measure called "Date Difference" that calculates the number of days between the latest  Order Date and today's date using the DATEDIFF function.
+Ans.
+To calculate date diff - 
+Using DATEDIFF Date_Diff = DATEDIFF(MAX(amazon_store_sales_2022[OrderDate]),TODAY(),DAY)
+Find the attached file. 
